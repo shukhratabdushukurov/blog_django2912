@@ -1,0 +1,15 @@
+<div class="card">
+    <div class="card-header">
+        {{ comment.created_at|date:"d.m.Y H:i" }}
+    </div>
+    <div class="card-body">
+        <figure>
+            <blockquote class="blockquote">
+                <p>{{ comment.message }}</p>
+            </blockquote>
+            <figcaption class="blockquote-footer">
+                <strong>{{ comment.author }}</strong>
+            </figcaption>
+        </figure>
+    </div>
+</div>

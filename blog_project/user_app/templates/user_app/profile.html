@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Профиль
+{% endblock %}
+
+{% block content %}
+<section class="mb-10">
+    <ul class="list-group list-group-flush">
+        <li class="list-group-item">Email: <b>{{ user.email }}</b></li>
+        <li class="list-group-item">Username: <b>{{ user.username }}</b></li>
+        <li class="list-group-item">Просмотров: <b>{{ total_article_views }}</b></li>
+        <li class="list-group-item">Зарегистрирован: <b>{{ user.date_joined|date:"d.m.Y H:i" }}</b></li>
+        <li class="list-group-item">Количество статей: <b>{{total_articles}}</b></li>
+        <li class="list-group-item">Количество комментариев: <b>{{ total_comments }}</b></li>
+        <li class="list-group-item">Нравится: <b>{{ total_likes }}</b></li>
+        <li class="list-group-item">Не нравится: <b>{{ total_dislikes }}</b></li>
+    </ul>
+</section>
+<h2 class="text-center mb-10">Все статьи автора</h2>
+<section class="mb-10">
+    <div class="row row-gap-7">
+        {% for article in articles %}
+        <div class="col-4">{% include 'components/_article-card-full.html' %}</div>
+        {% endfor %}
+    </div>
+    {% include 'components/_pagination.html' %}
+</section>
+{% endblock %}

@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+
+{% block title %}
+{{ page_title}}
+{% endblock %}
+
+{% block content %}
+<form action="" method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <p>
+        <label for="photos">Фотографии в стаье</label>
+        <input type="file" class="form-control" multiple id="photos" name="photos">
+    </p>
+    <button class="btn-styled btn-solid theme-info">{{ btn_text }}</button>
+</form>
+{% endblock %}

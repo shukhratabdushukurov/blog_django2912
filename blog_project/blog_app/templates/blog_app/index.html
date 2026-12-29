@@ -1,0 +1,98 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Главная страница
+{% endblock %}
+
+{% block content %}
+<div class="mb-10">
+    <div id="carouselStackedIndicators" class="carousel slide">
+        <div class="carousel-inner rounded-5">
+            <div class="carousel-item active">
+                <img src="https://realadmin.ru/assets/images/articles/2017/12/3.jpg" class="d-block w-100" alt="...">
+            </div>
+            <div class="carousel-item">
+                <img src="https://realadmin.ru/assets/images/articles/2017/12/4.jpg" class="d-block w-100" alt="...">
+            </div>
+            <div class="carousel-item">
+                <img src="https://realadmin.ru/assets/images/articles/2017/12/14.jpg" class="d-block w-100" alt="...">
+            </div>
+        </div>
+        <div class="d-flex justify-content-between align-items-center">
+            <div>
+                <button class="btn-icon btn-sm" type="button" data-bs-target="#carouselStackedIndicators"
+                        data-bs-slide="prev">
+                    <span class="carousel-icon-prev" aria-hidden="true"></span>
+                    <span class="visually-hidden">Previous</span>
+                </button>
+                <button class="btn-icon btn-sm" type="button" data-bs-target="#carouselStackedIndicators"
+                        data-bs-slide="next">
+                    <span class="carousel-icon-next" aria-hidden="true"></span>
+                    <span class="visually-hidden">Next</span>
+                </button>
+            </div>
+            <div class="carousel-indicators">
+                <button type="button" data-bs-target="#carouselStackedIndicators" data-bs-slide-to="0" class="active"
+                        aria-current="true" aria-label="Slide 1"></button>
+                <button type="button" data-bs-target="#carouselStackedIndicators" data-bs-slide-to="1"
+                        aria-label="Slide 2"></button>
+                <button type="button" data-bs-target="#carouselStackedIndicators" data-bs-slide-to="2"
+                        aria-label="Slide 3"></button>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="mb-10">
+    <div id="carouselMultiple" class="carousel slide" data-bs-ends="stop"
+         style="--bs-carousel-items: 4; --bs-carousel-items-gap: 1rem;">
+        <div class="d-flex justify-content-between align-items-center">
+            <div class="d-flex justify-content-between align-items-center flex-grow-1 me-5">
+                <h3 class="mb-0">Самые просматриваемые новости</h3>
+              <a href="{% url 'articles' %}">Подробнее</a>
+            </div>            
+            <div>
+                <button class="btn-icon btn-sm" type="button" data-bs-target="#carouselMultiple" data-bs-slide="prev"
+                        style="--bs-carousel-control-icon-width: 1rem;">
+                    <span class="carousel-icon-prev" aria-hidden="true"></span>
+                    <span class="visually-hidden">Previous</span>
+                </button>
+                <button class="btn-icon btn-sm" type="button" data-bs-target="#carouselMultiple" data-bs-slide="next"
+                        style="--bs-carousel-control-icon-width: 1rem;">
+                    <span class="carousel-icon-next" aria-hidden="true"></span>
+                    <span class="visually-hidden">Next</span>
+                </button>
+            </div>
+        </div>
+        <div class="carousel-inner">
+            {% for article in most_viewed_articles %}
+            <div class="carousel-item active">{% include 'components/_article-card-short.html' %}</div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+<div class="mb-10">
+    <div id="carouselMultiple2" class="carousel slide" data-bs-ends="stop"
+         style="--bs-carousel-items: 4; --bs-carousel-items-gap: 1rem;">
+        <div class="d-flex justify-content-between align-items-center">
+            <h5 class="mb-0">Недавно добавленные новости</h5>
+            <div>
+                <button class="btn-icon btn-sm" type="button" data-bs-target="#carouselMultiple2" data-bs-slide="prev"
+                        style="--bs-carousel-control-icon-width: 1rem;">
+                    <span class="carousel-icon-prev" aria-hidden="true"></span>
+                    <span class="visually-hidden">Previous</span>
+                </button>
+                <button class="btn-icon btn-sm" type="button" data-bs-target="#carouselMultiple2" data-bs-slide="next"
+                        style="--bs-carousel-control-icon-width: 1rem;">
+                    <span class="carousel-icon-next" aria-hidden="true"></span>
+                    <span class="visually-hidden">Next</span>
+                </button>
+            </div>
+        </div>
+        <div class="carousel-inner">
+            {% for article in recently_added_articles %}
+            <div class="carousel-item active">{% include 'components/_article-card-short.html' %}</div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endblock %}

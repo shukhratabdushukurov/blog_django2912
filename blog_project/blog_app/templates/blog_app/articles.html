@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% load blog_app_tags %}
+
+{% block title %}
+Новости
+{% endblock %}
+
+{% block content %}
+{% get_categories as categories %}
+<div class="row">
+    <div class="col-2">
+        <div class="list-group">
+            <a href="{% url 'articles' %}" class="list-group-item list-group-item-action {% if request.path == '/articles/' %}active{% endif %}">Все новости</a>
+            {% for category in categories %}
+            <a href="{% url 'category-articles' category.id %}" class="list-group-item list-group-item-action {% if category.id == category_id %}active{% endif %}">{{ category }}</a>
+            {% endfor %}
+        </div>
+    </div>
+    <div class="col-10">
+        <div class="row row-gap-7">
+            {% for article in articles %}
+            <div class="col-4">{% include 'components/_article-card-full.html' %}</div>
+            {% endfor %}
+        </div>
+        {% include 'components/_pagination.html' %}
+    </div>
+</div>
+{% endblock %}

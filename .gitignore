@@ -1,0 +1,11 @@
+venv/
+env/
+.idea/
+__pycache__/
+blog_project/media
+db.sqlite3
+*.pyc
+.env
+.env.example
+*.zip
+*.rar

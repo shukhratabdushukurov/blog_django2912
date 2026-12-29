@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Удалить: {{ article_name }}
+{% endblock %}
+
+{% block content %}
+<form action="" method="post">
+    {% csrf_token %}
+    <p>Вы действительно хотите удалить статью: "{{ article.name }}"</p>
+
+    <input type="submit" class="btn-solid theme-secondary" value="Да">
+    <a href="{% url 'article-detail' article.pk %}" class="btn-solid theme-info">Вернуться обратно</a>
+</form>
+
+{% endblock %}
